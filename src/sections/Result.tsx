@@ -52,7 +52,6 @@ export default function Result({ composed, onEdit, onRestart }: Props) {
           <h2 className="inline-flex items-center gap-2 font-serif text-3xl text-ivory sm:text-4xl">
             <Check className="h-7 w-7 text-gold-300" /> Ton visuel est prêt !
           </h2>
-          <p className="mt-2 text-ivory/80">Télécharge-le et partage-le pour inviter tes proches.</p>
         </div>
 
         <GoldButton onClick={handleDownload}>
