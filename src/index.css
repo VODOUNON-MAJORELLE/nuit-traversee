@@ -32,6 +32,18 @@
 
 html, body, #root { min-height: 100%; }
 
+/* Masque la barre de défilement : on garde le scroll tactile / molette / clavier */
+html {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* ancien Edge / IE */
+}
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Edge */
+  width: 0;
+  height: 0;
+}
+
 body {
   margin: 0;
   background: var(--color-bordeaux-900);
