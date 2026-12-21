@@ -44,6 +44,11 @@ body::-webkit-scrollbar {
   height: 0;
 }
 
+html {
+  background: var(--color-bordeaux-950);
+  overscroll-behavior: none; /* évite le trait blanc en overscroll mobile */
+}
+
 body {
   margin: 0;
   background: var(--color-bordeaux-900);
