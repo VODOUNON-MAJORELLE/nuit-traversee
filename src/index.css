@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+/* ---------- Polices officielles ---------- */
+@font-face { font-family: "Montserrat"; font-weight: 400; font-display: swap; src: url("./assets/fonts/montserrat-400.woff2") format("woff2"); }
+@font-face { font-family: "Montserrat"; font-weight: 500; font-display: swap; src: url("./assets/fonts/montserrat-500.woff2") format("woff2"); }
+@font-face { font-family: "Montserrat"; font-weight: 600; font-display: swap; src: url("./assets/fonts/montserrat-600.woff2") format("woff2"); }
+@font-face { font-family: "Montserrat"; font-weight: 700; font-display: swap; src: url("./assets/fonts/montserrat-700.woff2") format("woff2"); }
+@font-face { font-family: "Montserrat"; font-weight: 800; font-display: swap; src: url("./assets/fonts/montserrat-800.woff2") format("woff2"); }
+@font-face { font-family: "Lato"; font-weight: 400; font-display: swap; src: url("./assets/fonts/lato-400.woff2") format("woff2"); }
+@font-face { font-family: "Tryst"; font-weight: 400; font-display: swap; src: url("./assets/fonts/tryst-400.woff2") format("woff2"); }
+@font-face { font-family: "Monogram F"; font-weight: 400; font-display: swap; src: url("./assets/fonts/monogram-f.woff2") format("woff2"); }
+
+/* ---------- Palette et polices du projet ---------- */
+@theme {
+  --color-bordeaux-950: #3d0610;
+  --color-bordeaux-900: #5a0a18;
+  --color-bordeaux-800: #7a0f20;
+  --color-bordeaux-700: #8f1226;
+  --color-gold-300: #fbe3a0;
+  --color-gold-400: #f3bf4f;
+  --color-gold-500: #e9a82f;
+  --color-gold-700: #b87a1c;
+  --color-olive-600: #838018;
+  --color-bordeaux-600: #910f20;
+  --color-ivory: #f6f2f0;
+
+  --font-sans: "Lato", system-ui, sans-serif;
+  --font-title: "Montserrat", system-ui, sans-serif;
+  --font-serif: "Tryst", Georgia, serif;
+  --font-script: "Monogram F", cursive;
+}
+
+html, body, #root { min-height: 100%; }
+
+body {
+  margin: 0;
+  background: var(--color-bordeaux-900);
+  color: var(--color-ivory);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Paillettes de la barre de progression */
+@keyframes sparkle {
+  0%, 100% { opacity: 0; transform: translateY(0) scale(0.4); }
+  50% { opacity: 1; transform: translateY(-7px) scale(1); }
+}
+.sparkle { animation: sparkle 1.3s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .sparkle { animation: none; opacity: 0.8; }
+}
