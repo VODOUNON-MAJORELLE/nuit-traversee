@@ -52,10 +52,6 @@ export default function Hero({ onPhotoSelected }: Props) {
           />
         </div>
 
-        <p className="text-balance text-base text-ivory/85">
-          Ajoute ta photo, ajuste ton cadrage et crée ton visuel personnalisé pour la Nuit de la Traversée !
-        </p>
-
         <GoldButton onClick={openPicker}>
           <ImagePlus className="h-5 w-5" />
           IMPORTER MA PHOTO
