@@ -1,5 +1,5 @@
-import { useRef, useState } from 'react'
-import { motion } from 'framer-motion'
+import { useState } from 'react'
+import { AnimatePresence, motion } from 'framer-motion'
 import { Check, Download, Pencil, RotateCcw } from 'lucide-react'
 import GoldButton from '../components/GoldButton'
 import { FILE_BASE, downloadBlob } from '../share/share'
@@ -9,14 +9,15 @@ type Props = { composed: Composed; onEdit: () => void; onRestart: () => void }
 
 export default function Result({ composed, onEdit, onRestart }: Props) {
   const [toast, setToast] = useState('')
-  const saved = useRef(false)
+  const [savedOpen, setSavedOpen] = useState(false)
 
   const savePng = () => downloadBlob(composed.png, `${FILE_BASE}.png`)
 
-  const handleDownload = () => {
+  const handleDownload = async () => {
     savePng()
-    saved.current = true
-    setToast('Ton visuel est téléchargé ✅ Tu le retrouves dans tes téléchargements ou ta galerie.')
+    // Laisse le temps au navigateur de finir le téléchargement avant la confirmation
+    await new Promise((r) => setTimeout(r, 900))
+    setSavedOpen(true)
   }
 
   const handleJpeg = () => {
@@ -74,6 +75,45 @@ export default function Result({ composed, onEdit, onRestart }: Props) {
           </button>
         </div>
       </motion.div>
+
+      {/* Popup de confirmation après téléchargement */}
+      <AnimatePresence>
+        {savedOpen && (
+          <motion.div
+            className="fixed inset-0 z-40 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setSavedOpen(false)}
+          >
+            <motion.div
+              role="dialog"
+              aria-label="Visuel téléchargé"
+              className="w-full max-w-xs rounded-2xl bg-bordeaux-950 p-6 text-center shadow-[0_20px_60px_rgba(0,0,0,0.6)] ring-1 ring-gold-400/40"
+              initial={{ scale: 0.9, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.9, opacity: 0 }}
+              transition={{ type: 'spring', stiffness: 320, damping: 26 }}
+              onClick={(e) => e.stopPropagation()}
+            >
+              <span className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-gold-400/15 ring-1 ring-gold-400/50">
+                <Check className="h-7 w-7 text-gold-300" />
+              </span>
+              <h3 className="font-serif text-2xl text-ivory">Ton visuel est téléchargé !</h3>
+              <p className="mt-2 text-sm text-ivory/80">
+                Partage-le à tes proches pour inviter tout le monde à la Nuit de la Traversée.
+              </p>
+              <button
+                type="button"
+                onClick={() => setSavedOpen(false)}
+                className="mt-5 inline-flex min-h-11 w-full items-center justify-center rounded-full bg-gradient-to-r from-gold-300 via-gold-400 to-gold-500 px-6 font-title text-sm font-bold tracking-wider text-bordeaux-950"
+              >
+                COMPRIS
+              </button>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   )
 }
